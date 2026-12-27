@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#164035" />
+  <meta name="description" content="cntyaa.store — Jasdor minuman khusus Kopi Kenangan. Pilih outlet, atur custom rasa, lalu kirim format order rapi ke admin." />
+  <title>cntyaa.store — Jasdor Kopi Kenangan</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- OVERLAY TOKO SEDANG OFF -->
+    <div class="store-closed-overlay" id="storeClosedOverlay" role="dialog" aria-modal="true" aria-labelledby="storeClosedTitle" aria-hidden="true" hidden>
+      <div class="store-closed-card">
+        <span class="store-closed-badge">TOKO SEDANG OFF</span>
+        <h2 class="store-closed-title" id="storeClosedTitle">Pemesanan Sementara Ditutup</h2>
+        <p class="store-closed-desc" id="storeClosedMessage">Admin cntyaa.store sedang off saat ini. Silakan kembali lagi saat jam operasional buka.</p>
+        <div class="store-closed-actions">
+          <button type="button" class="btn btn-primary btn-block" id="btnViewMenuOnly">Lihat Menu Saja</button>
+        </div>
+      </div>
+    </div>
+    <!-- HEADER (tanpa kotak/gambar logo) -->
+    <header class="top-header" id="topHeader">
+      <div class="header-left">
+        <button class="icon-btn" id="btnOpenDrawer" type="button" aria-label="Buka menu navigasi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="15" y2="17"></line>
+          </svg>
+        </button>
+        <div class="brand-text">
+          <h1 class="brand-title" id="headerStoreName">cntyaa.store</h1>
+          <span class="brand-sub" id="headerStoreSub">Jasdor Kopi Kenangan</span>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button class="icon-btn" id="btnThemeToggle" type="button" aria-label="Ganti tema terang/gelap">
+          <span id="themeIconSlot"></span>
+        </button>
+        <button class="icon-btn cart-btn" id="btnOpenCart" type="button" aria-label="Buka keranjang pesanan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 8h12l-1 12H7L6 8z"></path>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
+          </svg>
+          <span class="cart-badge" id="headerCartBadge" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- BANNER STATUS TOKO OFF (muncul saat toko OFF) -->
+      <section class="store-off-banner" id="storeOffBanner" role="status" aria-live="polite" hidden>
+        <div class="store-off-banner-copy">
+          <span class="store-off-pill">TOKO OFF</span>
+          <span class="store-off-banner-text" id="storeOffBannerText">Admin sedang off saat ini. Katalog tetap bisa dilihat, pemesanan sementara ditutup.</span>
+        </div>
+        <button type="button" class="btn btn-amber store-off-reopen-btn" id="btnReopenClosedOverlay">Info</button>
+      </section>
+      <!-- HERO SECTION (tanpa badge jam buka tetap) -->
+      <section class="hero-card" aria-label="Banner utama">
+        <div class="hero-copy">
+          <h2 class="hero-title">
+            Titip Kopi Kenangan<br />
+            <span>cntyaa.store</span>
+          </h2>
+          <p class="hero-desc">
+            Pilih outlet Kopi Kenangan, atur custom gula, es, atau topping sesuai seleramu, lalu kirim format order rapi ke admin.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-amber" id="btnHeroPickOutlet" type="button">Pilih Outlet</button>
+            <button class="btn btn-hero-ghost" id="btnHeroScrollMenu" type="button">Lihat Menu</button>
+          </div>
+          <p class="hero-meta">Single outlet per order &middot; Format order siap salin &amp; kirim</p>
+        </div>
+
+        <div class="hero-visual" id="heroIllustration" aria-hidden="true"></div>
+      </section>
+
+      <!-- STICKY OUTLET PICKER & MENU TOOLBAR -->
+      <section class="sticky-toolbar" id="menuSection">
+        <button class="outlet-bar is-empty" id="outletBar" type="button" aria-haspopup="dialog">
+          <span class="outlet-dot" aria-hidden="true"></span>
+          <span class="outlet-bar-copy">
+            <span class="outlet-bar-label" id="outletBarLabel">Outlet Kopi Kenangan</span>
+            <strong class="outlet-bar-name" id="outletBarName">Pilih outlet terlebih dahulu</strong>
+          </span>
+          <span class="outlet-bar-action" id="outletBarAction">Pilih</span>
+        </button>
+
+        <div class="toolbar-row">
+          <label class="search-wrap" for="searchInput">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.2" y2="16.2"></line>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-input"
+              placeholder="Cari menu Kopi Kenangan..."
+              autocomplete="off"
+            />
+            <button type="button" class="search-clear" id="btnClearSearch" aria-label="Hapus pencarian" hidden>&times;</button>
+          </label>
+          <button type="button" class="sort-btn" id="btnOpenSort" aria-label="Urutkan menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="4" y1="7" x2="20" y2="7"></line>
+              <line x1="7" y1="12" x2="17" y2="12"></line>
+              <line x1="10" y1="17" x2="14" y2="17"></line>
+            </svg>
+            <span id="sortBtnLabel">Urut</span>
+          </button>
+        </div>
+
+        <div class="segmented-tabs" role="tablist" aria-label="Jenis menu">
+          <button type="button" class="seg-btn is-active" role="tab" aria-selected="true" data-type="all">Semua</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-type="single">Satuan</button>
+          <button type="button" class="seg-btn" role="tab" aria-selected="false" data-type="bundle">Bundling</button>
+        </div>
+
+        <div class="cat-pills" id="categoryPills" role="tablist" aria-label="Kategori menu"></div>
+      </section>
+
+      <!-- MENU CATALOG -->
+      <section class="catalog-section" aria-live="polite">
+        <div class="catalog-head">
+          <h3 class="catalog-title" id="catalogTitle">Menu Kopi Kenangan</h3>
+          <span class="catalog-count" id="catalogCount">0 item</span>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden>
+          <p class="empty-title">Menu tidak ditemukan</p>
+          <p class="empty-desc">Coba kata kunci lain atau reset filter kategori.</p>
+          <button type="button" class="btn btn-outline-primary" id="btnResetFilters">Reset Filter</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="app-footer">
+      <strong id="footerStoreName">cntyaa.store</strong>
+      <span>Jasdor khusus Kopi Kenangan &middot; Harga dapat menyesuaikan outlet pilihan</span>
+    </footer>
+
+    <!-- FLOATING CART BAR -->
+    <div class="floating-cart-wrap" id="floatingCartWrap" hidden>
+      <button type="button" class="floating-cart" id="floatingCartBtn">
+        <span class="fc-left">
+          <span class="fc-meta" id="fcMeta">0 item</span>
+          <strong class="fc-total" id="fcTotal">Rp 0</strong>
+        </span>
+        <span class="fc-cta">Lihat Keranjang</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- BACKDROP -->
+  <div class="backdrop" id="backdrop" hidden></div>
+
+  <!-- DRAWER MENU -->
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-label="Menu navigasi">
+    <div class="drawer-head">
+      <div>
+        <strong class="drawer-brand" id="drawerStoreName">cntyaa.store</strong>
+        <p class="drawer-sub">Jasdor Kopi Kenangan</p>
+      </div>
+      <button type="button" class="close-btn" data-close="drawer" aria-label="Tutup menu">&times;</button>
+    </div>
+
+    <nav class="drawer-nav">
+      <button type="button" class="drawer-item" id="drawerPickOutlet">
+        <span class="di-icon" data-icon="pin"></span>
+        <span>Pilih / Ganti Outlet</span>
+      </button>
+      <button type="button" class="drawer-item" id="drawerHowTo">
+        <span class="di-icon" data-icon="info"></span>
+        <span>Cara Order</span>
+      </button>
+      <button type="button" class="drawer-item" id="drawerAbout">
+        <span class="di-icon" data-icon="store"></span>
+        <span>Tentang Kami</span>
+      </button>
+      <button type="button" class="drawer-item" id="drawerContact">
+        <span class="di-icon" data-icon="chat"></span>
+        <span>Hubungi Admin</span>
+      </button>
+    </nav>
+
+    <div class="drawer-divider"></div>
+
+    <div class="drawer-switch-row">
+      <span>Mode Gelap</span>
+      <button type="button" class="switch" id="drawerThemeSwitch" role="switch" aria-checked="false" aria-label="Aktifkan mode gelap">
+        <span class="switch-thumb"></span>
+      </button>
+    </div>
+
+    <p class="drawer-foot">Pesanan berlaku untuk 1 outlet Kopi Kenangan dalam satu transaksi.</p>
+  </aside>
+
+  <!-- SHEET: OUTLET PICKER -->
+  <section class="sheet" id="outletSheet" role="dialog" aria-modal="true" aria-labelledby="outletSheetTitle" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div>
+        <h3 class="sheet-title" id="outletSheetTitle">Pilih Outlet Kopi Kenangan</h3>
+        <p class="sheet-sub">Wajib pilih 1 outlet sebelum menambahkan pesanan.</p>
+      </div>
+      <button type="button" class="close-btn" data-close="outletSheet" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="sheet-search-box">
+      <input type="search" id="outletSearchInput" class="form-input" placeholder="Cari nama outlet atau area..." autocomplete="off" />
+    </div>
+    <div class="sheet-body outlet-list" id="outletList"></div>
+  </section>
+
+  <!-- SHEET: SORT -->
+  <section class="sheet sheet-compact" id="sortSheet" role="dialog" aria-modal="true" aria-labelledby="sortSheetTitle" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="sortSheetTitle">Urutkan Menu</h3>
+      <button type="button" class="close-btn" data-close="sortSheet" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="sheet-body option-list" id="sortList"></div>
+  </section>
+
+  <!-- SHEET: PRODUCT DETAIL -->
+  <section class="sheet sheet-tall" id="productSheet" role="dialog" aria-modal="true" aria-labelledby="pdName" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="pdName">Detail Menu</h3>
+      <button type="button" class="close-btn" data-close="productSheet" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="sheet-body" id="productSheetBody"></div>
+    <div class="sheet-foot product-foot">
+      <div class="qty-control">
+        <button type="button" class="qty-btn" id="pdQtyMinus" aria-label="Kurangi jumlah">&minus;</button>
+        <span class="qty-val" id="pdQtyVal">1</span>
+        <button type="button" class="qty-btn" id="pdQtyPlus" aria-label="Tambah jumlah">+</button>
+      </div>
+      <button type="button" class="btn btn-primary flex-1" id="pdAddBtn">Tambah &middot; Rp 0</button>
+    </div>
+  </section>
+
+  <!-- SHEET: BUNDLING PICKER -->
+  <section class="sheet sheet-tall" id="bundleSheet" role="dialog" aria-modal="true" aria-labelledby="bdName" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div>
+        <h3 class="sheet-title" id="bdName">Paket Bundling</h3>
+        <p class="sheet-sub" id="bdSub"></p>
+      </div>
+      <button type="button" class="close-btn" data-close="bundleSheet" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="sheet-body" id="bundleSheetBody"></div>
+    <div class="sheet-foot">
+      <button type="button" class="btn btn-primary btn-block" id="bdAddBtn">Tambah Paket</button>
+    </div>
+  </section>
+
+  <!-- SHEET: KERANJANG & DETAIL PEMBAYARAN (tepat 5 kolom) -->
+  <section class="sheet sheet-tall" id="cartSheet" role="dialog" aria-modal="true" aria-labelledby="cartSheetTitle" aria-hidden="true">
+    <div class="sheet-handle"></div>
+    <div class="sheet-head">
+      <div>
+        <h3 class="sheet-title" id="cartSheetTitle">Keranjang Pesanan</h3>
+        <p class="sheet-sub" id="cartOutletSub">Belum ada outlet dipilih</p>
+      </div>
+      <button type="button" class="close-btn" data-close="cartSheet" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="sheet-body" id="cartSheetBody"></div>
+    <div class="sheet-foot" id="cartSheetFoot" hidden>
+      <button type="button" class="btn btn-amber btn-block" id="btnCheckout">Lanjut ke Ringkasan Pesanan</button>
+    </div>
+  </section>
+
+  <!-- MODAL: RINGKASAN PESANAN (tanpa kotak peringatan config WA) -->
+  <div class="modal" id="summaryModal" role="dialog" aria-modal="true" aria-labelledby="summaryModalTitle" aria-hidden="true">
+    <div class="modal-head">
+      <h3 class="modal-title" id="summaryModalTitle">Ringkasan Pesanan</h3>
+      <button type="button" class="close-btn" data-close="summaryModal" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal-body">
+      <pre class="summary-preview" id="summaryPreview"></pre>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary btn-block" id="btnCopyOrder">Kirim ke WhatsApp</button>
+      <a class="btn btn-ghost btn-block" id="btnSendWa" href="#" target="_blank" rel="noopener noreferrer" hidden>Buka di Tab Baru / Salin Manual</a>
+    </div>
+  </div>
+
+  <!-- MODAL: WARNING WAJIB PILIH OUTLET -->
+  <div class="modal modal-compact" id="outletWarningModal" role="alertdialog" aria-modal="true" aria-labelledby="warnTitle" aria-hidden="true">
+    <div class="modal-head">
+      <h3 class="modal-title" id="warnTitle">Pilih Outlet Terlebih Dahulu</h3>
+      <button type="button" class="close-btn" data-close="outletWarningModal" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-text">
+        Pesanan di <strong>cntyaa.store</strong> hanya bisa diproses per satu outlet Kopi Kenangan. Silakan pilih outlet terlebih dahulu sebelum menambahkan menu ke keranjang.
+      </p>
+    </div>
+    <div class="modal-foot modal-foot-row">
+      <button type="button" class="btn btn-ghost flex-1" data-close="outletWarningModal">Nanti</button>
+      <button type="button" class="btn btn-amber flex-1" id="btnWarnPickOutlet">Pilih Outlet</button>
+    </div>
+  </div>
+
+  <!-- MODAL: KONFIRMASI GANTI OUTLET -->
+  <div class="modal modal-compact" id="switchOutletModal" role="alertdialog" aria-modal="true" aria-labelledby="switchTitle" aria-hidden="true">
+    <div class="modal-head">
+      <h3 class="modal-title" id="switchTitle">Ganti Outlet?</h3>
+      <button type="button" class="close-btn" data-close="switchOutletModal" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-text" id="switchOutletText"></p>
+    </div>
+    <div class="modal-foot modal-foot-row">
+      <button type="button" class="btn btn-ghost flex-1" data-close="switchOutletModal">Batal</button>
+      <button type="button" class="btn btn-danger flex-1" id="btnConfirmSwitchOutlet">Ganti &amp; Kosongkan</button>
+    </div>
+  </div>
+
+  <!-- MODAL: INFO (Cara Order / Tentang Kami / Hubungi Admin) -->
+  <div class="modal modal-compact" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" aria-hidden="true">
+    <div class="modal-head">
+      <h3 class="modal-title" id="infoModalTitle">Informasi</h3>
+      <button type="button" class="close-btn" data-close="infoModal" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal-body" id="infoModalBody"></div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-primary btn-block" data-close="infoModal">Mengerti</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- JS (urutan load sesuai dependensi, kompatibel langsung tanpa bundler) -->
+  <script defer src="./js/config.js"></script>
+  <script defer src="./js/data.js"></script>
+  <script defer src="./js/icons.js"></script>
+  <script defer src="./js/state.js"></script>
+  <script defer src="./js/cart.js"></script>
+  <script defer src="./js/ui.js"></script>
+  <script defer src="./js/app.js"></script>
+</body>
+</html>
