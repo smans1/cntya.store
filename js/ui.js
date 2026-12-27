@@ -300,7 +300,19 @@ window.CNTYAA = window.CNTYAA || {};
     const list = document.getElementById("outletList");
     const filtered = OUTLETS.filter((o) => {
       if (!q) return true;
-      return (o.name + " " + o.area + " " + o.address).toLowerCase().includes(q);
+      return (
+        o.name +
+        " " +
+        o.area +
+        " " +
+        (o.province || "") +
+        " " +
+        o.address +
+        " " +
+        (o.hours || "")
+      )
+        .toLowerCase()
+        .includes(q);
     });
 
     if (filtered.length === 0) {
@@ -308,30 +320,41 @@ window.CNTYAA = window.CNTYAA || {};
       return;
     }
 
-    list.innerHTML = filtered
-      .map((o) => {
-        const selected = o.id === state.selectedOutletId;
-        return (
-          '<button type="button" class="outlet-card' +
-          (selected ? " is-selected" : "") +
-          '" data-outlet-id="' +
-          o.id +
-          '">' +
-          "<div>" +
-          "<strong>" +
-          escapeHtml(o.name) +
-          "</strong>" +
-          "<span>" +
-          escapeHtml(o.area) +
-          " &middot; " +
-          escapeHtml(o.address) +
-          "</span>" +
-          "</div>" +
-          '<span class="outlet-check" aria-hidden="true">&#10003;</span>' +
-          "</button>"
-        );
-      })
-      .join("");
+    const visibleItems = filtered.slice(0, 120);
+    const extraNote =
+      filtered.length > visibleItems.length
+        ? '<p class="modal-text" style="margin-top:8px;font-size:12px;opacity:0.8;">Menampilkan ' +
+          visibleItems.length +
+          " dari " +
+          filtered.length +
+          " outlet. Ketik nama kota, jalan, atau outlet untuk mempersempit.</p>"
+        : "";
+
+    list.innerHTML =
+      visibleItems
+        .map((o) => {
+          const selected = o.id === state.selectedOutletId;
+          const metaParts = [o.area, o.address];
+          if (o.hours) metaParts.push("Jam: " + o.hours);
+          return (
+            '<button type="button" class="outlet-card' +
+            (selected ? " is-selected" : "") +
+            '" data-outlet-id="' +
+            o.id +
+            '">' +
+            "<div>" +
+            "<strong>" +
+            escapeHtml(o.name) +
+            "</strong>" +
+            "<span>" +
+            escapeHtml(metaParts.join(" · ")) +
+            "</span>" +
+            "</div>" +
+            '<span class="outlet-check" aria-hidden="true">&#10003;</span>' +
+            "</button>"
+          );
+        })
+        .join("") + extraNote;
   };
 
   /* Sort Sheet */
