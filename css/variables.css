@@ -1,0 +1,73 @@
+/* Design Tokens — cntyaa.store (Deep Forest Pine Green + Warm Caramel Amber) */
+:root {
+  /* Palette Utama */
+  --pine: #164035;
+  --pine-dark: #0e2a22;
+  --pine-mid: #1f5446;
+  --pine-soft: #e8f0ed;
+  --amber: #df9f58;
+  --amber-hover: #c98a42;
+  --amber-soft: #fbf1e3;
+  --amber-ink: #2b1a06;
+
+  /* Surface & Text (Light Mode Default) */
+  --bg: #f5f3ee;
+  --bg-page: #eae6dc;
+  --surface: #ffffff;
+  --surface-alt: #f3f0e9;
+  --surface-elev: #ffffff;
+  --text: #162420;
+  --text-muted: #5a6a64;
+  --text-subtle: #7a8883;
+  --border: rgba(22, 64, 53, 0.12);
+  --border-strong: rgba(22, 64, 53, 0.22);
+  --danger: #b43c32;
+  --danger-soft: #fbecea;
+
+  /* Layout & Metrics */
+  --max-w: 480px;
+  --header-h: 60px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Shadow */
+  --shadow-sm: 0 2px 8px rgba(16, 40, 33, 0.06);
+  --shadow-md: 0 10px 28px rgba(16, 40, 33, 0.12);
+  --shadow-lg: 0 -8px 32px rgba(10, 26, 21, 0.18);
+
+  /* Typography */
+  --font: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Z-index layers */
+  --z-header: 30;
+  --z-sticky: 25;
+  --z-float: 35;
+  --z-backdrop: 50;
+  --z-drawer: 60;
+  --z-sheet: 65;
+  --z-modal: 75;
+  --z-closed-overlay: 85;
+  --z-toast: 90;
+}
+
+[data-theme="dark"] {
+  --bg: #0c1714;
+  --bg-page: #070e0c;
+  --surface: #13241f;
+  --surface-alt: #1a3029;
+  --surface-elev: #172b25;
+  --pine-soft: rgba(223, 159, 88, 0.12);
+  --amber-soft: rgba(223, 159, 88, 0.16);
+  --text: #eef3f0;
+  --text-muted: #a6b7b1;
+  --text-subtle: #7f948c;
+  --border: rgba(238, 243, 240, 0.11);
+  --border-strong: rgba(238, 243, 240, 0.22);
+  --danger: #e4746a;
+  --danger-soft: rgba(228, 116, 106, 0.15);
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 -8px 36px rgba(0, 0, 0, 0.56);
+}
